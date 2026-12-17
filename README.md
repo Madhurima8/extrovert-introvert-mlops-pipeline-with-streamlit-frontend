@@ -7,7 +7,7 @@ This repository implements a complete MLOps pipeline for a binary classification
 ## 📁 Folder Structure
 
 ```bash
-extrovert-mlops-pipeline/
+extrovert-mlops-pipeline-with-streamlit-frontend/
 ├── backend/
 │   ├── data/                          # Raw input dataset (.csv)
 │   ├── logs/                          # Training and inference logs
