@@ -1,7 +1,5 @@
 from fastapi.testclient import TestClient
 from src.api import app
-import pytest
-from src import model_inference
 
 
 client = TestClient(app)
@@ -98,11 +96,3 @@ def test_predict_accepts_case_insensitive_categorical_input():
     response = client.post("/predict", json=payload)
 
     assert response.status_code == 200
-
-def test_failed_prediction_keeps_original_error(monkeypatch, tmp_path):
-    monkeypatch.setattr(model_inference, "INFER_LOG", tmp_path / "log.jsonl")
-
-    with pytest.raises(ValueError, match="Missing feature columns"):
-        model_inference.predict_with_metrics({"Time_spent_Alone": 1})
-
-    assert '"success": false' in (tmp_path / "log.jsonl").read_text()

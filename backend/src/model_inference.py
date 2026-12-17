@@ -80,7 +80,6 @@ def predict_with_metrics(payload: dict[str, Any]) -> dict[str, Any]:
     """
     t0 = time.time()
     success, err = True, None
-    result = {}
     try:
         result = get_predictor().predict(payload)
         return result
